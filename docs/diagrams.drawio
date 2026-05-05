@@ -1,0 +1,140 @@
+<mxfile host="app.diagrams.net" modified="2026-05-05T00:00:00.000Z" agent="Codex" version="24.7.8">
+  <diagram id="arch" name="2.1 Architecture">
+    <mxGraphModel dx="980" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="a1" value="Користувачі&#xa;admin / manager / warehouse / owner" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f3ed;strokeColor=#0f6b62;" vertex="1" parent="1"><mxGeometry x="60" y="160" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="a2" value="React Client&#xa;Vite + CSS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;" vertex="1" parent="1"><mxGeometry x="330" y="160" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="a3" value="REST API&#xa;Express + JWT + Prisma" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdecc8;strokeColor=#b45309;" vertex="1" parent="1"><mxGeometry x="600" y="160" width="180" height="80" as="geometry"/></mxCell>
+        <mxCell id="a4" value="PostgreSQL Database&#xa;small_business_db" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#f4f6f5;strokeColor=#617067;" vertex="1" parent="1"><mxGeometry x="870" y="145" width="170" height="110" as="geometry"/></mxCell>
+        <mxCell id="ae1" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="a1" target="a2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ae2" value="HTTP / JSON" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="a2" target="a3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ae3" value="SQL" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="a3" target="a4"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="modules" name="2.2 Modules">
+    <mxGraphModel dx="980" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="m0" value="Інформаційна система малого бізнесу" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f3ed;strokeColor=#0f6b62;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="390" y="60" width="300" height="70" as="geometry"/></mxCell>
+        <mxCell id="m1" value="Auth" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="120" y="220" width="130" height="60" as="geometry"/></mxCell>
+        <mxCell id="m2" value="Customers" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="270" y="220" width="130" height="60" as="geometry"/></mxCell>
+        <mxCell id="m3" value="Orders" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="220" width="130" height="60" as="geometry"/></mxCell>
+        <mxCell id="m4" value="Resources" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="570" y="220" width="130" height="60" as="geometry"/></mxCell>
+        <mxCell id="m5" value="Payments" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="720" y="220" width="130" height="60" as="geometry"/></mxCell>
+        <mxCell id="m6" value="Reports" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="870" y="220" width="130" height="60" as="geometry"/></mxCell>
+        <mxCell id="m7" value="Users / Roles" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="470" y="350" width="150" height="60" as="geometry"/></mxCell>
+        <mxCell id="me1" style="endArrow=classic;html=1;" edge="1" parent="1" source="m0" target="m1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="me2" style="endArrow=classic;html=1;" edge="1" parent="1" source="m0" target="m2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="me3" style="endArrow=classic;html=1;" edge="1" parent="1" source="m0" target="m3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="me4" style="endArrow=classic;html=1;" edge="1" parent="1" source="m0" target="m4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="me5" style="endArrow=classic;html=1;" edge="1" parent="1" source="m0" target="m5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="me6" style="endArrow=classic;html=1;" edge="1" parent="1" source="m0" target="m6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="me7" style="endArrow=classic;html=1;" edge="1" parent="1" source="m0" target="m7"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="db" name="2.3 Database">
+    <mxGraphModel dx="980" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="d1" value="User&#xa;id, name, email, passwordHash, role" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f3ed;strokeColor=#0f6b62;" vertex="1" parent="1"><mxGeometry x="70" y="70" width="230" height="80" as="geometry"/></mxCell>
+        <mxCell id="d2" value="Customer&#xa;id, fullName, phone, email" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f3ed;strokeColor=#0f6b62;" vertex="1" parent="1"><mxGeometry x="70" y="250" width="230" height="80" as="geometry"/></mxCell>
+        <mxCell id="d3" value="Order&#xa;id, customerId, status, totalAmount, paymentStatus" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdecc8;strokeColor=#b45309;" vertex="1" parent="1"><mxGeometry x="390" y="250" width="260" height="90" as="geometry"/></mxCell>
+        <mxCell id="d4" value="OrderItem&#xa;id, orderId, resourceId, quantity, price" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;" vertex="1" parent="1"><mxGeometry x="740" y="250" width="250" height="90" as="geometry"/></mxCell>
+        <mxCell id="d5" value="Resource&#xa;id, name, quantity, reservedQuantity, minQuantity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4f6f5;strokeColor=#617067;" vertex="1" parent="1"><mxGeometry x="740" y="70" width="250" height="90" as="geometry"/></mxCell>
+        <mxCell id="d6" value="Payment&#xa;id, orderId, amount, method, status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#991b1b;" vertex="1" parent="1"><mxGeometry x="390" y="430" width="260" height="80" as="geometry"/></mxCell>
+        <mxCell id="d7" value="ResourceMovement&#xa;id, resourceId, orderId, type, quantity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#b45309;" vertex="1" parent="1"><mxGeometry x="740" y="430" width="250" height="80" as="geometry"/></mxCell>
+        <mxCell id="de1" value="1:N" style="endArrow=classic;html=1;" edge="1" parent="1" source="d2" target="d3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="de2" value="1:N" style="endArrow=classic;html=1;" edge="1" parent="1" source="d3" target="d4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="de3" value="1:N" style="endArrow=classic;html=1;" edge="1" parent="1" source="d5" target="d4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="de4" value="1:N" style="endArrow=classic;html=1;" edge="1" parent="1" source="d3" target="d6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="de5" value="1:N" style="endArrow=classic;html=1;" edge="1" parent="1" source="d5" target="d7"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="orderalgo" name="2.4 Order Algorithm">
+    <mxGraphModel dx="980" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="o1" value="Створення замовлення" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="60" width="230" height="60" as="geometry"/></mxCell>
+        <mxCell id="o2" value="Додавання ресурсів" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="150" width="230" height="60" as="geometry"/></mxCell>
+        <mxCell id="o3" value="Перевірка доступності" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="445" y="240" width="180" height="100" as="geometry"/></mxCell>
+        <mxCell id="o4" value="Помилка: ресурсів недостатньо" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#991b1b;" vertex="1" parent="1"><mxGeometry x="120" y="260" width="230" height="60" as="geometry"/></mxCell>
+        <mxCell id="o5" value="Резервування ресурсів&#xa;status = confirmed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f3ed;strokeColor=#0f6b62;" vertex="1" parent="1"><mxGeometry x="420" y="380" width="230" height="70" as="geometry"/></mxCell>
+        <mxCell id="o6" value="Виконання замовлення&#xa;списання ресурсів" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;" vertex="1" parent="1"><mxGeometry x="420" y="490" width="230" height="70" as="geometry"/></mxCell>
+        <mxCell id="o7" value="Оплата і звітність" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdecc8;strokeColor=#b45309;" vertex="1" parent="1"><mxGeometry x="420" y="600" width="230" height="60" as="geometry"/></mxCell>
+        <mxCell id="oe1" style="endArrow=classic;html=1;" edge="1" parent="1" source="o1" target="o2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="oe2" style="endArrow=classic;html=1;" edge="1" parent="1" source="o2" target="o3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="oe3" value="ні" style="endArrow=classic;html=1;" edge="1" parent="1" source="o3" target="o4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="oe4" value="так" style="endArrow=classic;html=1;" edge="1" parent="1" source="o3" target="o5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="oe5" style="endArrow=classic;html=1;" edge="1" parent="1" source="o5" target="o6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="oe6" style="endArrow=classic;html=1;" edge="1" parent="1" source="o6" target="o7"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="resourcecheck" name="2.5 Resource Check">
+    <mxGraphModel dx="980" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="r1" value="Отримати позиції замовлення" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="80" width="260" height="60" as="geometry"/></mxCell>
+        <mxCell id="r2" value="Для кожного ресурсу:&#xa;available = quantity - reservedQuantity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdecc8;strokeColor=#b45309;" vertex="1" parent="1"><mxGeometry x="420" y="180" width="260" height="80" as="geometry"/></mxCell>
+        <mxCell id="r3" value="available >= requested?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="455" y="310" width="190" height="110" as="geometry"/></mxCell>
+        <mxCell id="r4" value="Заборонити підтвердження" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#991b1b;" vertex="1" parent="1"><mxGeometry x="120" y="335" width="230" height="60" as="geometry"/></mxCell>
+        <mxCell id="r5" value="Збільшити reservedQuantity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f3ed;strokeColor=#0f6b62;" vertex="1" parent="1"><mxGeometry x="420" y="470" width="260" height="60" as="geometry"/></mxCell>
+        <mxCell id="r6" value="Створити ResourceMovement: reserve" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;" vertex="1" parent="1"><mxGeometry x="420" y="570" width="260" height="60" as="geometry"/></mxCell>
+        <mxCell id="re1" style="endArrow=classic;html=1;" edge="1" parent="1" source="r1" target="r2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="re2" style="endArrow=classic;html=1;" edge="1" parent="1" source="r2" target="r3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="re3" value="ні" style="endArrow=classic;html=1;" edge="1" parent="1" source="r3" target="r4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="re4" value="так" style="endArrow=classic;html=1;" edge="1" parent="1" source="r3" target="r5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="re5" style="endArrow=classic;html=1;" edge="1" parent="1" source="r5" target="r6"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="server" name="3.1 Server Structure">
+    <mxGraphModel dx="980" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="s1" value="server/src" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f3ed;strokeColor=#0f6b62;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="440" y="50" width="200" height="60" as="geometry"/></mxCell>
+        <mxCell id="s2" value="app.js / server.js" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="120" y="180" width="180" height="60" as="geometry"/></mxCell>
+        <mxCell id="s3" value="routes&#xa;auth, users, customers, orders, resources, payments, reports" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="340" y="170" width="250" height="80" as="geometry"/></mxCell>
+        <mxCell id="s4" value="services&#xa;orderService.js" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="640" y="180" width="180" height="60" as="geometry"/></mxCell>
+        <mxCell id="s5" value="middleware&#xa;auth, error" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="870" y="180" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="s6" value="prisma.js + prisma/schema.prisma" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fdecc8;strokeColor=#b45309;" vertex="1" parent="1"><mxGeometry x="340" y="330" width="250" height="70" as="geometry"/></mxCell>
+        <mxCell id="s7" value="prisma&#xa;schema.prisma, seed.js" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;" vertex="1" parent="1"><mxGeometry x="640" y="335" width="180" height="60" as="geometry"/></mxCell>
+        <mxCell id="se1" style="endArrow=classic;html=1;" edge="1" parent="1" source="s1" target="s2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="se2" style="endArrow=classic;html=1;" edge="1" parent="1" source="s1" target="s3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="se3" style="endArrow=classic;html=1;" edge="1" parent="1" source="s1" target="s4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="se4" style="endArrow=classic;html=1;" edge="1" parent="1" source="s1" target="s5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="se5" style="endArrow=classic;html=1;" edge="1" parent="1" source="s3" target="s6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="se6" style="endArrow=classic;html=1;" edge="1" parent="1" source="s4" target="s6"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="screens" name="3.2-3.6 Screens">
+    <mxGraphModel dx="980" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="ui0" value="Клієнтський інтерфейс React" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f3ed;strokeColor=#0f6b62;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="420" y="40" width="260" height="60" as="geometry"/></mxCell>
+        <mxCell id="ui1" value="3.2 Login page&#xa;Login.jsx" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="90" y="170" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="ui2" value="3.3 Dashboard&#xa;Dashboard.jsx" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="310" y="170" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="ui3" value="3.4 Orders&#xa;Orders.jsx / OrderDetails.jsx" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="530" y="170" width="220" height="70" as="geometry"/></mxCell>
+        <mxCell id="ui4" value="3.5 Resources&#xa;Resources.jsx" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="790" y="170" width="180" height="70" as="geometry"/></mxCell>
+        <mxCell id="ui5" value="3.6 Reports&#xa;Reports.jsx" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="455" y="310" width="190" height="70" as="geometry"/></mxCell>
+        <mxCell id="uie1" style="endArrow=classic;html=1;" edge="1" parent="1" source="ui0" target="ui1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="uie2" style="endArrow=classic;html=1;" edge="1" parent="1" source="ui0" target="ui2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="uie3" style="endArrow=classic;html=1;" edge="1" parent="1" source="ui0" target="ui3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="uie4" style="endArrow=classic;html=1;" edge="1" parent="1" source="ui0" target="ui4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="uie5" style="endArrow=classic;html=1;" edge="1" parent="1" source="ui0" target="ui5"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

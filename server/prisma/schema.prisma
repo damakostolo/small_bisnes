@@ -1,0 +1,166 @@
+
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  admin
+  manager
+  warehouse
+  owner
+}
+
+enum OrderStatus {
+  new
+  confirmed
+  in_progress
+  waiting_payment
+  completed
+  cancelled
+}
+
+enum OrderPaymentStatus {
+  unpaid
+  partial
+  paid
+}
+
+enum ResourceStatus {
+  active
+  inactive
+}
+
+enum PaymentMethod {
+  cash
+  card
+  bank_transfer
+}
+
+enum PaymentStatus {
+  pending
+  paid
+  failed
+}
+
+enum ResourceMovementType {
+  reserve
+  write_off
+  cancel_reserve
+  manual_adjustment
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role
+  createdAt    DateTime @default(now())
+
+  @@map("users")
+}
+
+model Customer {
+  id        Int      @id @default(autoincrement())
+  fullName  String
+  phone     String
+  email     String?
+  address   String?
+  notes     String?
+  createdAt DateTime @default(now())
+  orders    Order[]
+
+  @@map("customers")
+}
+
+model Order {
+  id            Int                @id @default(autoincrement())
+  customerId    Int
+  status        OrderStatus        @default(new)
+  totalAmount   Float              @default(0)
+  paymentStatus OrderPaymentStatus @default(unpaid)
+  deadline      DateTime?
+  comment       String?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  customer      Customer           @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  items         OrderItem[]
+  payments      Payment[]
+  movements     ResourceMovement[]
+
+  @@index([customerId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id         Int      @id @default(autoincrement())
+  orderId    Int
+  resourceId Int
+  quantity   Float
+  price      Float
+  subtotal   Float
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  resource   Resource @relation(fields: [resourceId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@index([resourceId])
+  @@map("order_items")
+}
+
+model Resource {
+  id               Int                @id @default(autoincrement())
+  name             String
+  category         String
+  unit             String
+  quantity         Float              @default(0)
+  reservedQuantity Float              @default(0)
+  minQuantity      Float              @default(0)
+  price            Float              @default(0)
+  status           ResourceStatus     @default(active)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  orderItems       OrderItem[]
+  movements        ResourceMovement[]
+
+  @@index([category])
+  @@index([status])
+  @@map("resources")
+}
+
+model Payment {
+  id        Int           @id @default(autoincrement())
+  orderId   Int
+  amount    Float
+  method    PaymentMethod
+  status    PaymentStatus @default(paid)
+  paidAt    DateTime?
+  createdAt DateTime      @default(now())
+  order     Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@map("payments")
+}
+
+model ResourceMovement {
+  id         Int                  @id @default(autoincrement())
+  resourceId Int
+  orderId    Int?
+  type       ResourceMovementType
+  quantity   Float
+  comment    String?
+  createdAt  DateTime             @default(now())
+  resource   Resource             @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  order      Order?               @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([resourceId])
+  @@index([orderId])
+  @@map("resource_movements")
+}
